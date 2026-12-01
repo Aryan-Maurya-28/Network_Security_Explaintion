@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Security: VPNs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Share Tech Mono', 'Roboto Mono', 'Consolas', monospace;
+            background: #000;
+            margin: 0;
+            color: #7f7fff;
+            text-shadow: 0 0 8px #7f7fff, 0 0 16px #a020f0;
+
+        h1, h2, h3, h4, h5, h6, p, ul, li, a {
+            color: #a020f0;
+            text-shadow: 0 0 8px #7f7fff, 0 0 16px #a020f0;
+        }
+        .container {
+            background: rgba(20, 20, 40, 0.85);
+        }
+        .vpn-btn {
+            background: linear-gradient(90deg, #7f7fff 0%, #a020f0 100%);
+            color: #fff;
+            box-shadow: 0 0 24px #7f7fff, 0 0 48px #a020f0;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        .vpn-btn:hover {
+            background: linear-gradient(270deg, #a020f0 0%, #7f7fff 100%);
+            color: #00f6ff;
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 0 32px #a020f0, 0 0 64px #7f7fff;
+        }
+        }
+        header {
+            background: rgba(30, 60, 114, 0.95);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+            padding: 2rem;
+        }
+        h2 {
+            color: #ffd700;
+            font-size: 1.7rem;
+            margin-top: 0;
+        }
+        p, ul {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+        .prototype {
+            background: #222;
+            padding: 1.2rem;
+            border-radius: 10px;
+            color: #ffd700;
+            margin-bottom: 2rem;
+        }
+        .vpn-btn {
+            background: #ffd700;
+            color: #1e3c72;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.5rem;
+            margin: 0.5rem 0.7rem 0.5rem 0;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+        .vpn-btn:hover {
+            background: #fff;
+            color: #2a5298;
+            transform: translateY(-2px) scale(1.04);
+        }
+        a.back {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        a.back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Understanding VPNs</h1>
+    </header>
+    <div class="container">
+        <a href="Home.html" class="back">&larr; Back to Home</a>
+        <h2>What is a VPN?</h2>
+        <p>
+            A <strong>Virtual Private Network (VPN)</strong> creates a secure, encrypted connection over a less secure network, such as the internet. VPNs are used to protect data, ensure privacy, and allow remote access to resources.
+        </p>
+        <h2>Types of VPNs</h2>
+        <ul>
+            <li><strong>Remote Access VPN:</strong> Allows users to connect to a private network from a remote location.</li>
+            <li><strong>Site-to-Site VPN:</strong> Connects entire networks to each other, often used between offices.</li>
+            <li><strong>SSL VPN:</strong> Uses SSL/TLS protocols for secure connections, often accessible via web browsers.</li>
+            <li><strong>IPsec VPN:</strong> Uses IPsec protocol suite for secure network communication.</li>
+        </ul>
+        <h2>VPN Prototype</h2>
+        <div class="prototype">
+            <h3 style="color:#ffd700;">Simulate VPN Connection</h3>
+            <p style="color:#fff;">Enter your username and server address to simulate a VPN connection:</p>
+            <input type="text" id="vpn-user" placeholder="Username" style="padding:0.5rem;border-radius:5px;border:none;width:120px;">
+            <input type="text" id="vpn-server" placeholder="Server Address" style="padding:0.5rem;border-radius:5px;border:none;width:140px;margin-left:8px;">
+            <button class="vpn-btn" onclick="connectVPN()">Connect</button>
+            <div id="vpn-result" style="color:#ffd700;font-weight:bold;margin-top:1rem;"></div>
+            <p style="color:#bbb;font-size:0.95rem;margin-top:1rem;">How it works: VPNs authenticate the user and establish an encrypted tunnel to the server, protecting data in transit.</p>
+        </div>
+        <h2>Recommended YouTube Videos</h2>
+        <div class="video" style="text-align:center;margin-bottom:2rem;">
+            <iframe width="400" height="225" src="https://www.youtube.com/embed/_wQTRMBAvzg" title="What is a VPN?" frameborder="0" allowfullscreen></iframe>
+            <br><br>
+            <iframe width="400" height="225" src="https://www.youtube.com/embed/3jZgFQyFQZA" title="How VPNs Work" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <script>
+            function connectVPN() {
+                var user = document.getElementById('vpn-user').value;
+                var server = document.getElementById('vpn-server').value;
+                var result = document.getElementById('vpn-result');
+                if (user && server) {
+                    result.innerText = 'VPN Connected! User: ' + user + ' | Server: ' + server;
+                } else {
+                    result.innerText = 'Please enter both username and server address.';
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>
